@@ -8,18 +8,18 @@ agency's approved hazard methodology.
 
 ## Inputs
 
-Each observation supplies hazard intensity (\`severity\`), exposed people/assets (\`exposure\`), local
-vulnerability (\`vulnerability\`), a directional trend (\`trend_per_24h\`), a data confidence indicator,
+Each observation supplies hazard intensity (`severity`), exposed people/assets (`exposure`), local
+vulnerability (`vulnerability`), a directional trend (`trend_per_24h`), a data confidence indicator,
 and a forecast horizon. Each score input is bounded from 0 to 10; confidence is bounded from 0 to 1.
 The trend is a caller-supplied change in score points per 24 hours.
 
 ## Formula
 
-\`baseline = 100 * (0.50 * severity/10 + 0.30 * exposure/10 + 0.20 * vulnerability/10)\`
+`baseline = 100 * (0.50 * severity/10 + 0.30 * exposure/10 + 0.20 * vulnerability/10)`
 
-\`expected_change = trend_per_24h * forecast_hours / 24\`
+`expected_change = trend_per_24h * forecast_hours / 24`
 
-\`forecast_score = clamp(baseline + expected_change, 0, 100)\`
+`forecast_score = clamp(baseline + expected_change, 0, 100)`
 
 Risk bands are low [0,20), moderate [20,40), high [40,60), very high [60,80), and critical
 [80,100]. The confidence value is surfaced as metadata; it does not artificially increase or

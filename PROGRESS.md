@@ -7,17 +7,17 @@ configuration have been published; remote verification remains pending.
 
 ## Baseline (2026-12-22)
 
-- Default branch: \`main\`.
-- Initial head: \`3d28abf53b7e539b04aa9da07b0ed07b8dc51e59\`.
-- Repository contained only a minimal README, a print-only \`main.py\`, empty requirements,
-  an always-passing test, an empty source package, and \`.gitignore\`.
+- Default branch: `main`.
+- Initial head: `3d28abf53b7e539b04aa9da07b0ed07b8dc51e59`.
+- Repository contained only a minimal README, a print-only `main.py`, empty requirements,
+  an always-passing test, an empty source package, and `.gitignore`.
 - No GitHub issues, pull requests, or workflow runs were found.
 - Connected GitHub account has admin and push permissions.
-- Recovery branch \`backup-before-agent\` was created from the initial head.
+- Recovery branch `backup-before-agent` was created from the initial head.
 - The GitHub integration used in this session does not expose a tag-creation action, so the
   requested backup tag could not be created. The recovery branch points to the same original commit.
 - A direct local clone was blocked because the execution environment could not resolve
-  \`github.com\`; files were retrieved through the authenticated GitHub integration instead.
+  `github.com`; files were retrieved through the authenticated GitHub integration instead.
 - Branch-protection details could not be read because the connected GitHub integration returned 403.
 
 ## Implemented
@@ -33,14 +33,14 @@ configuration have been published; remote verification remains pending.
 
 ## Validation
 
-- Commit \`4f71d4c24d8bb2b7fc3cc2af30acc30c44219b6a\` added the forecasting/response API and engine.
+- Commit `4f71d4c24d8bb2b7fc3cc2af30acc30c44219b6a` added the forecasting/response API and engine.
 - Local test suite: 23 passed; Python compile check passed.
 - Editable package installation succeeded using the preinstalled build tools with build isolation disabled.
-- \`pip check\` identified a pre-existing unrelated environment conflict: MoviePy 2.2.1 requires
+- `pip check` identified a pre-existing unrelated environment conflict: MoviePy 2.2.1 requires
   Pillow below 12, but the shared image has Pillow 12.3.0.
 - Ruff is not installed locally and outbound package-index access is blocked; CI runs Ruff on
   GitHub-hosted runners.
-- The execution environment cannot resolve \`github.com\`, preventing a fresh network clone and local
+- The execution environment cannot resolve `github.com`, preventing a fresh network clone and local
   Docker image build.
 
 ## Pending / limitations

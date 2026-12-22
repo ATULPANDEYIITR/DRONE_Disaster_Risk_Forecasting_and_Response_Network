@@ -2,13 +2,13 @@
 
 ## Components
 
-1. **API layer** (\`src/drone_response/api.py\`): FastAPI routes for health, risk forecasts, and
+1. **API layer** (`src/drone_response/api.py`): FastAPI routes for health, risk forecasts, and
    response planning. Pydantic models reject unknown fields and validate request boundaries.
-2. **Domain models** (\`models.py\`): hazard observations, forecast results, drone assets, response
+2. **Domain models** (`models.py`): hazard observations, forecast results, drone assets, response
    tasks, assignments, and explicit unassigned outcomes.
-3. **Decision engine** (\`engine.py\`): deterministic weighted scoring, Haversine distance, and a
+3. **Decision engine** (`engine.py`): deterministic weighted scoring, Haversine distance, and a
    greedy one-drone-per-task allocator with conservative constraints.
-4. **Runtime** (\`main.py\`): local Uvicorn entry point; Docker runs the ASGI application directly.
+4. **Runtime** (`main.py`): local Uvicorn entry point; Docker runs the ASGI application directly.
 
 ## Data flow
 

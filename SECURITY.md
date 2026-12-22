@@ -18,7 +18,7 @@ private channel. Include the affected commit, impact, and a minimal reproduction
 - API responses include baseline browser security headers.
 - The service does not enable permissive cross-origin access by default.
 - Container defaults use a non-root user, read-only root filesystem, dropped capabilities, and
-  \`no-new-privileges\`.
+  `no-new-privileges`.
 - Secrets and local environment files are excluded from version control.
 
 ## Operational requirements
