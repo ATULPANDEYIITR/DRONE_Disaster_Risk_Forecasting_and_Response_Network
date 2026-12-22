@@ -1,60 +1,69 @@
 # Project progress
 
-## Status
+Last updated: 2026-12-22
 
-Core implementation and project documentation are committed on the default branch. CI and container
-configuration have been published; remote verification remains pending.
+## Current state
 
-## Baseline (2026-12-22)
-
+- Repository: `ATULPANDEYIITR/DRONE_Disaster_Risk_Forecasting_and_Response_Network`.
 - Default branch: `main`.
-- Initial head: `3d28abf53b7e539b04aa9da07b0ed07b8dc51e59`.
-- Repository contained only a minimal README, a print-only `main.py`, empty requirements,
-  an always-passing test, an empty source package, and `.gitignore`.
-- No GitHub issues, pull requests, or workflow runs were found.
-- Connected GitHub account has admin and push permissions.
-- Recovery branch `backup-before-agent` was created from the initial head.
-- The GitHub integration used in this session does not expose a tag-creation action, so the
-  requested backup tag could not be created. The recovery branch points to the same original commit.
-- A direct local clone was blocked because the execution environment could not resolve
-  `github.com`; files were retrieved through the authenticated GitHub integration instead.
-- Branch-protection details could not be read because the connected GitHub integration returned 403.
+- Verified implementation and workflow commit: `138b8107c7f5853e3704992b3358d4a221ca8d51`.
+- GitHub Actions run #9 completed successfully: [view CI run](https://github.com/ATULPANDEYIITR/DRONE_Disaster_Risk_Forecasting_and_Response_Network/actions/runs/51081607336).
+- Recovery branch `backup-before-agent` points to the original commit.
+- The repository now has a working, tested API and container delivery path. It is not a validated emergency forecasting or flight-control system and is not deployed to a public hosting platform.
+
+## Original baseline
+
+- Initial default-branch commit: `3d28abf53b7e539b04aa9da07b0ed07b8dc51e59`.
+- Initial repository contained a minimal README, a print-only `main.py`, empty requirements, an always-passing placeholder test, an empty source package, and `.gitignore`.
+- No pre-existing CI workflow, deployment configuration, issues, or pull requests were found.
+- Connected GitHub account had admin and push permissions. Direct non-force pushes to `main` succeeded.
+- Branch-protection details could not be read because the connected GitHub integration returned HTTP 403.
 
 ## Implemented
 
-- Typed, strict Pydantic request/response models and coordinate/timestamp/input validation.
-- Weighted hazard scoring with bounded trend adjustment and transparent risk bands.
-- Human-reviewed drone planning with unique assignments, payload, battery reserve, wind and
-  availability constraints.
-- FastAPI health, forecast, and response-plan endpoints plus baseline security headers.
-- Unit/API tests and Python packaging.
-- Dockerfile, hardened Compose defaults, example environment file, and operational documentation.
-- GitHub Actions CI for Python 3.11, 3.12, and 3.13, with formatting, lint, compile, and test checks.
+- Strict Pydantic models for hazard observations, forecasts, drones, response tasks, assignments, and unassigned tasks.
+- Deterministic weighted hazard-risk scoring with a caller-supplied trend adjustment, bounded outputs, five risk bands, and low-confidence advisories.
+- Conservative drone allocation using aircraft status, payload, configured wind limits, Haversine distance, battery reserve, and one assignment per drone.
+- FastAPI endpoints: `/health`, `/api/v1/forecasts`, and `/api/v1/response-plans`.
+- Baseline HTTP security headers and development-only interactive API documentation.
+- Python packaging, development dependencies, `.env.example`, `.gitignore`, and `.dockerignore`.
+- Dockerfile and Compose configuration with a non-root runtime user, read-only root filesystem, dropped capabilities, no-new-privileges, and a health check.
+- GitHub Actions workflow with Python 3.11/3.12/3.13 checks, Ruff formatting/linting, compilation, tests, API startup smoke test, Compose validation, image build, and hardened-container health check.
+- README, PLAN, CHANGELOG, SECURITY, architecture, model-methodology, and operations documentation.
+- Placeholder `assert True` test removed and API tests switched to HTTPX ASGI transport to avoid deprecated Starlette TestClient usage.
+- GitHub Actions checkout and Python setup actions upgraded to Node 24-compatible major versions.
 
-## Validation
+## Verification
 
-- Commit `4f71d4c24d8bb2b7fc3cc2af30acc30c44219b6a` added the forecasting/response API and engine.
-- Local test suite: 23 passed; Python compile check passed.
-- Editable package installation succeeded using the preinstalled build tools with build isolation disabled.
-- `pip check` identified a pre-existing unrelated environment conflict: MoviePy 2.2.1 requires
-  Pillow below 12, but the shared image has Pillow 12.3.0.
-- Ruff is not installed locally and outbound package-index access is blocked; CI runs Ruff on
-  GitHub-hosted runners.
-- The execution environment cannot resolve `github.com`, preventing a fresh network clone and local
-  Docker image build.
+### GitHub Actions run #9
 
-## Pending / limitations
+<https://github.com/ATULPANDEYIITR/DRONE_Disaster_Risk_Forecasting_and_Response_Network/actions/runs/51081607336>
 
-- Confirm remote Actions passes on all supported Python versions.
-- Complete fresh-clone install/build/test after network access is available.
-- No real-time weather, satellite, GIS, population, or telemetry integration is configured.
-- The risk scoring is a transparent baseline and must not be represented as calibrated forecasting.
-- No autonomous flight, routing through controlled airspace, or direct aircraft integration exists.
-- Create a release tag only after final verification; tag creation is not exposed by the connected
-  GitHub actions.
+- Python 3.11: dependency installation, Ruff format, Ruff lint, compile, 23 tests, and HTTP startup smoke test — passed.
+- Python 3.12: the same checks — passed.
+- Python 3.13: the same checks — passed.
+- Container job: `docker compose config --quiet`, Docker image build, hardened container launch, and `/health` smoke test — passed.
+- All four CI jobs completed successfully.
+
+### Environment limitations and alternatives
+
+- A local clone was blocked because this execution environment could not resolve `github.com`. Source files were retrieved and pushed through the authenticated GitHub integration. GitHub Actions then performed clean hosted checkouts and successful dependency installation, build, and tests.
+- Docker was not installed in the local execution environment. The image build and hardened runtime check were completed on a GitHub-hosted runner instead.
+- No real hosting target, deployment configuration, or credentials were present. The container is prepared and tested, but no hosted service or live URL is available.
+- No credentials or secrets were added. Local environment files and key files are excluded from version control.
+
+## Remaining work and blockers
+
+- Operational forecasting still needs trusted regional data sources, model training/calibration, independent evaluation, and domain approval.
+- Aviation safety requires route, terrain, weather, airspace, aircraft, regulatory, and human authorization checks. No flight-control interface is included.
+- Production use needs an authenticated gateway, identity/access management, audit retention, rate limiting, monitoring, and an incident process.
+- A production hosting environment has not been selected or provisioned.
+- The requested tag `backup-before-agent` could not be created because the connected GitHub actions expose no tag-creation operation. The recovery branch preserves the original commit instead.
+- No release tag was created. The operational production-release checklist in `PLAN.md` remains open.
 
 ## Next steps
 
-1. Review the new CI run and fix any reported failure.
-2. Complete a fresh-clone verification when GitHub network access is available.
-3. Create a release tag only when the verification gates are satisfied and tag creation is available.
+1. Obtain and validate representative hazard, weather, exposure, and drone telemetry datasets.
+2. Build and independently evaluate hazard-specific forecasting models and uncertainty estimates.
+3. Complete aviation, security, and emergency-management reviews before operational use.
+4. Deploy only to an approved authenticated environment and create a release tag when release criteria and tag-write access are available.
