@@ -1,0 +1,17 @@
+services:
+  drone-response-api:
+    build:
+      context: .
+    image: drone-disaster-response-network:local
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      APP_ENV: production
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

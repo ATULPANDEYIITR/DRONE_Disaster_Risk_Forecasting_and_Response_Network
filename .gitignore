@@ -1,19 +1,10 @@
-# Operating system
+# Operating system and editor files
 .DS_Store
 Thumbs.db
-
-# IDE
 .vscode/
 .idea/
 
-# Logs
-*.log
-
-# Environment files
-.env
-.env.*
-
-# Python
+# Python environments and caches
 .venv/
 venv/
 __pycache__/
@@ -26,6 +17,15 @@ htmlcov/
 *.egg-info/
 dist/
 build/
-
-# Jupyter
 .ipynb_checkpoints/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and local state
+*.log
+*.sqlite3
