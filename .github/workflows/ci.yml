@@ -40,3 +40,52 @@ jobs:
         run: python -m compileall -q src main.py
       - name: Run tests
         run: pytest -q
+      - name: Smoke test HTTP service
+        run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+
+          server = subprocess.Popen(
+              [
+                  sys.executable,
+                  "-m",
+                  "uvicorn",
+                  "drone_response.api:app",
+                  "--host",
+                  "127.0.0.1",
+                  "--port",
+                  "8765",
+              ],
+              stdout=subprocess.DEVNULL,
+              stderr=subprocess.DEVNULL,
+          )
+          try:
+              for _ in range(40):
+                  if server.poll() is not None:
+                      raise RuntimeError("API process exited before becoming ready")
+                  try:
+                      with urllib.request.urlopen(
+                          "http://127.0.0.1:8765/health", timeout=1
+                      ) as response:
+                          if response.status != 200:
+                              raise RuntimeError(
+                                  f"Unexpected health status: {response.status}"
+                              )
+                          break
+                  except (OSError, urllib.error.URLError):
+                      time.sleep(0.25)
+              else:
+                  raise RuntimeError("API did not become ready within 10 seconds")
+          finally:
+              if server.poll() is None:
+                  server.terminate()
+                  try:
+                      server.wait(timeout=5)
+                  except subprocess.TimeoutExpired:
+                      server.kill()
+                      server.wait(timeout=5)
+          PY
