@@ -1,19 +1,32 @@
-from fastapi.testclient import TestClient
+from __future__ import annotations
+
+import asyncio
+from typing import Any
+
+from httpx import ASGITransport, AsyncClient, Response
 
 from drone_response.api import app
 
-client = TestClient(app)
+
+def api_request(method: str, path: str, **kwargs: Any) -> Response:
+    async def send_request() -> Response:
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://testserver") as client:
+            return await client.request(method, path, **kwargs)
+
+    return asyncio.run(send_request())
 
 
 def test_health_endpoint() -> None:
-    response = client.get("/health")
+    response = api_request("GET", "/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
     assert response.headers["x-content-type-options"] == "nosniff"
 
 
 def test_forecast_endpoint_returns_valid_result() -> None:
-    response = client.post(
+    response = api_request(
+        "POST",
         "/api/v1/forecasts",
         json={
             "hazard_id": "HZ-API",
@@ -32,7 +45,8 @@ def test_forecast_endpoint_returns_valid_result() -> None:
 
 
 def test_forecast_endpoint_rejects_invalid_input() -> None:
-    response = client.post(
+    response = api_request(
+        "POST",
         "/api/v1/forecasts",
         json={
             "hazard_id": "HZ-BAD",
@@ -48,7 +62,8 @@ def test_forecast_endpoint_rejects_invalid_input() -> None:
 
 
 def test_response_planning_endpoint() -> None:
-    response = client.post(
+    response = api_request(
+        "POST",
         "/api/v1/response-plans",
         json={
             "tasks": [
