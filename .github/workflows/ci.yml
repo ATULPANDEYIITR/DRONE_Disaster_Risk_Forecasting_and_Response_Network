@@ -89,3 +89,33 @@ jobs:
                       server.kill()
                       server.wait(timeout=5)
           PY
+
+  container:
+    name: Container build and runtime smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+      - name: Build runtime image
+        run: docker build --pull --tag drone-disaster-response:ci .
+      - name: Run hardened container and check health
+        shell: bash
+        run: |
+          container_id="$(docker run --detach --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges --publish 127.0.0.1:8765:8000 drone-disaster-response:ci)"
+          cleanup() {
+            docker logs "$container_id" || true
+            docker rm --force "$container_id" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/health; then
+              exit 0
+            fi
+            if [ "$(docker inspect --format='{{.State.Running}}' "$container_id")" != "true" ]; then
+              exit 1
+            fi
+            sleep 1
+          done
+          exit 1
