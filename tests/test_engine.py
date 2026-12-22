@@ -94,9 +94,7 @@ def test_forecast_score_is_clamped_to_supported_range() -> None:
     rising = forecast_risk(
         observation(severity=10, exposure=10, vulnerability=10, trend_per_24h=10)
     )
-    falling = forecast_risk(
-        observation(severity=0, exposure=0, vulnerability=0, trend_per_24h=-10)
-    )
+    falling = forecast_risk(observation(severity=0, exposure=0, vulnerability=0, trend_per_24h=-10))
     assert rising.risk_score == 100
     assert falling.risk_score == 0
 
@@ -134,12 +132,8 @@ def test_response_plan_respects_payload_weather_and_battery() -> None:
     payload = plan_response(
         ResponsePlanRequest(tasks=[task(requested_payload_kg=10)], drones=[drone()])
     )
-    weather = plan_response(
-        ResponsePlanRequest(tasks=[task(wind_speed_kph=60)], drones=[drone()])
-    )
-    battery = plan_response(
-        ResponsePlanRequest(tasks=[task()], drones=[drone(battery_percent=25)])
-    )
+    weather = plan_response(ResponsePlanRequest(tasks=[task(wind_speed_kph=60)], drones=[drone()]))
+    battery = plan_response(ResponsePlanRequest(tasks=[task()], drones=[drone(battery_percent=25)]))
     assert "payload" in payload.unassigned[0].reason
     assert "wind" in weather.unassigned[0].reason
     assert "battery" in battery.unassigned[0].reason
